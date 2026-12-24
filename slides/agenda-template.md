@@ -129,7 +129,7 @@ Disziplin-Anker:
 - 1–3 Anschauung-Folien pro Deck, nicht mehr
 - Sprach-Stil: indirekte Ansprache (kein "du", "Sie", "man")
 
-Vollständiges Regelwerk: [`AGENTS.md`](AGENTS.md).
+Vollständiges Regelwerk: [`ALTPROFIL.md`](ALTPROFIL.md).
 
 ---
 

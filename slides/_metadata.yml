@@ -43,7 +43,7 @@ format:
     # Title-Slide und Motion. Wer den alten Premium-Blueprint-Look will, setzt
     # im Deck-Frontmatter `theme: [default, custom-new.scss]` (und re-aktiviert
     # template-partials, include-in-header, include-after-body, sowie das
-    # background-iframe — siehe slides/AGENTS.md).
+    # background-iframe — siehe slides/ALTPROFIL.md).
     theme:
       - default
       - custom-new.scss

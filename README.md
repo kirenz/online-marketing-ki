@@ -4,7 +4,7 @@ Kurs-Mono-Repo für die Lernplattform: Buch und Folien-Decks leben im selben Rep
 
 - **Live (öffentlich):** Buch <https://kirenz.github.io/online-marketing-ki/> · Folien-Decks unter `<root>/slides/<modul>/<lesson>.html` (Reveal.js, gerendert aus `slides/_site/`)
 - **Buch bauen:** `quarto render` (Output in `_book/`)
-- **Folien generieren:** `uv run python scripts/generate_slides.py`, dann pro Deck feinjustieren
+- **Folien generieren:** `uv run python scripts/generate_slides.py --module <slug>` erzeugt Rohentwürfe und überschreibt die Decks dieses Moduls, danach Ausbau nach `slides/AGENTS.md`
 - Vorbild-Repo: [`kirenz/n8n-grundlagen`](https://github.com/kirenz/n8n-grundlagen)
 
 ## Stand
@@ -49,9 +49,9 @@ quarto render          # Buch in _book/
 # 5. Folien generieren
 uv run python scripts/generate_slides.py
 
-# 6. Ein Slide-Deck feinjustieren (Stages, Notes, Bilder)
+# 6. Ein Slide-Deck im Hausstil ausbauen (slides/AGENTS.md), prüfen, rendern
+python3 ~/code/slides-kit/scripts/check_deck.py slides/<modul>/<lesson>.qmd
 quarto render slides/<modul>/<lesson>.qmd
-cd slides && uv run python scripts/validate_deck.py <modul>/<lesson>.qmd
 ```
 
 ## Repo-Struktur
@@ -73,11 +73,12 @@ cd slides && uv run python scripts/validate_deck.py <modul>/<lesson>.qmd
 │
 │  # — Slide-Welt —
 ├── slides/
-│   ├── AGENTS.md            # Slide-Stilregeln (indirekte Ansprache)
+│   ├── AGENTS.md            # Folienregeln (Hausstil, Ansprache, Prüfung)
+│   ├── ALTPROFIL.md         # Regeln für Decks im alten Muster
 │   ├── _metadata.yml        # Reveal.js-Defaults für alle Slide-Files
 │   ├── _extensions/
 │   ├── custom-new.scss
-│   ├── elements.qmd         # Pattern-Bibliothek (im Default-Theme: Variante A)
+│   ├── elements.qmd         # Altes Muster: Pattern-Bibliothek (Variante A)
 │   ├── elements-redesign-a.qmd  # Pure-A-Demo (ohne custom-new.scss-Patterns)
 │   ├── redesign/            # Default-Theme A (Geist, OKLch, Plattform-DNA)
 │   ├── prompts/             # Bild-Generierung
@@ -87,8 +88,8 @@ cd slides && uv run python scripts/validate_deck.py <modul>/<lesson>.qmd
 │   ├── references.bib       # BibTeX
 │   ├── scripts/             # validate_deck, generate_images, export_*
 │   ├── tests/               # Pytest
-│   ├── slide-template-*.qmd # Layout-Vorlagen
-│   ├── video-template.qmd   # Schablone für komplettes Deck (Legacy)
+│   ├── slide-template-*.qmd # Altes Muster: Layout-Vorlagen
+│   ├── video-template.qmd   # Altes Muster: Schablone für ein komplettes Deck
 │   ├── pyproject.toml
 │   └── uv.lock
 │
@@ -101,7 +102,7 @@ cd slides && uv run python scripts/validate_deck.py <modul>/<lesson>.qmd
 | Welt | Wo | Stil | AGENTS.md |
 |---|---|---|---|
 | Buch | Repo-Root + Modul-Verzeichnisse | **Wir-Form**, Callouts, Analogien | `./AGENTS.md` |
-| Slides | `slides/` | **Indirekte Ansprache**, Patterns, Stages | `slides/AGENTS.md` |
+| Slides | `slides/` | **Indirekte Ansprache**, Hausstil KI-Grundlagen | `slides/AGENTS.md` |
 
 Beim Übertrag von Buch zu Slide ist der Stilwechsel Pflicht.
 
@@ -110,9 +111,9 @@ Beim Übertrag von Buch zu Slide ist der Stilwechsel Pflicht.
 Pro Lesson:
 
 1. **Buch-Kapitel schreiben** im Repo-Root unter dem passenden Modul-Verzeichnis — Wir-Form, mit Callouts, Erstentwurf-Marker bei nicht ausgearbeiteten Kapiteln.
-2. **Generator laufen lassen**: `uv run python scripts/generate_slides.py` — erzeugt `slides/<modul>/<lesson>.qmd` aus dem Buch-Kapitel.
-3. **Slide-Deck feinjustieren**: Stage-Momente ergänzen, Speaker-Notes in indirekter Ansprache, Bild-Blöcke für Anschauung-Folien, Pattern-Disziplin gemäß `slides/AGENTS.md`.
-4. **Validieren**: `cd slides && uv run python scripts/validate_deck.py <modul>/<lesson>.qmd`.
+2. **Generator laufen lassen**: `uv run python scripts/generate_slides.py` — erzeugt `slides/<modul>/<lesson>.qmd` aus dem Buch-Kapitel als Rohentwurf. Vorhandene Decks der Module aus `MODULE_DIRS` werden überschrieben, also vorher committen.
+3. **Slide-Deck ausbauen** im Hausstil KI-Grundlagen gemäß `slides/AGENTS.md`: Storyboard, Klickgrafiken, Speaker-Notes in indirekter Ansprache.
+4. **Prüfen**: `python3 ~/code/slides-kit/scripts/check_deck.py slides/<modul>/<lesson>.qmd`.
 
 Keine Slide-Inhalte ohne entsprechendes Buch-Kapitel als Quelle.
 
@@ -150,13 +151,16 @@ done
 # Buch
 quarto render
 
-# Slide validieren (vor jedem Commit)
+# Slide prüfen (vor jedem Commit), Hausstil
+python3 ~/code/slides-kit/scripts/check_deck.py slides/<deck>.qmd
+
+# Slide prüfen, altes Muster
 cd slides && uv run python scripts/validate_deck.py <deck>.qmd
 
 # Slide rendern
 quarto render slides/<modul>/<lesson>.qmd
 
-# Slide-Bilder, Pfad A (automatisch via Gemini)
+# Slide-Bilder, Pfad A (automatisch über die OpenAI Images API)
 cd slides && uv run python scripts/generate_images.py <deck>.qmd
 
 # Slide-Bilder, Pfad B (manuell via GPT-Image-2 in Codex)
@@ -177,19 +181,18 @@ uv run python scripts/generate_slides.py
 - **Quarto** ≥ 1.6
 - **Python** ≥ 3.11 mit **uv** für Dependency-Management
 - **D2** für Diagramme: `brew install d2` (oder von <https://d2lang.com>)
-- Für Pfad A (Gemini): `GOOGLE_API_KEY` in `slides/.env`
+- Für Pfad A: `OPENAI_API_KEY` als Umgebungsvariable oder der Schlüsselbund-Eintrag `openai-images`
 - Für Pfad B (GPT-Image-2): aktiver Codex/ChatGPT-Zugang im Browser
 
 ## Kanonische Stilregel-Referenzen
 
 - **Buch:** [`AGENTS.md`](AGENTS.md) — Wir-Form, Callouts, Analogien, Erstentwurf-Workflow
-- **Slides:** [`slides/AGENTS.md`](slides/AGENTS.md) — Indirekte Ansprache, Pattern-Bibliothek, Stage-Choreographie. Default-Theme ist **Variante A — Pure Platform-Mirror** (Geist-Font, OKLch-Tokens, Cream-Paper, ruhige Editorial-Motion). Das ältere **Premium-Blueprint-Theme** (`custom-new.scss` allein) bleibt per Deck-Frontmatter-Override aktivierbar.
-
-Buch und Slides teilen die gleiche Plattform-DNA: [`book-theme.scss`](book-theme.scss) (Buch) und [`slides/redesign/`](slides/redesign/) (Slides) nutzen identische Tokens (Geist, Cream-Paper, Ink, Ochre, Terracotta) und sehen damit nebeneinander aus wie Teile desselben Systems.
+- **Slides:** [`slides/AGENTS.md`](slides/AGENTS.md) — Hausstil KI-Grundlagen aus `kirenz/slides-kit`, indirekte Ansprache, passende Prüfung
+- **Slides im alten Muster:** [`slides/ALTPROFIL.md`](slides/ALTPROFIL.md) — Pattern-Bibliothek und Stage-Choreographie, nur für bestehende Decks. Theme ist **Variante A — Pure Platform-Mirror** aus [`slides/redesign/`](slides/redesign/) mit denselben Tokens wie [`book-theme.scss`](book-theme.scss) (Geist, Cream-Paper, Ink, Ochre, Terracotta). Das ältere **Premium-Blueprint-Theme** (`custom-new.scss` allein) bleibt per Deck-Frontmatter-Override aktivierbar.
 
 ## Anbindung an die Lernplattform
 
-Pro Lesson liefert das Repo drei Quellen:
+Pro Lesson verweist die Plattform auf bis zu drei Quellen (alle Felder dürfen leer bleiben):
 
 - `quarto_url` — HTML-Kapitel des Buches (`_book/<modul>/<lesson>.html`)
 - `slide_url` — Reveal.js-Deck (`slides/<modul>/<lesson>.html` nach Render)
@@ -197,12 +200,12 @@ Pro Lesson liefert das Repo drei Quellen:
 
 ## Mitwirken
 
-Wenn neue Slide-Patterns oder Profile gebraucht werden:
+Wenn das alte Muster neue Slide-Patterns oder Profile braucht (neue Bausteine im Hausstil gehören nach `kirenz/slides-kit`):
 
 1. Erst Diskussion (Issue / Notiz)
 2. Pattern in `slides/elements.qmd` als Demo bauen
 3. SCSS-Klasse in `slides/custom-new.scss`
 4. Klassen-Name in `slides/scripts/qmd_utils.py` zu `ALLOWED_CLASSES` hinzufügen
-5. Regel in `slides/AGENTS.md` dokumentieren
+5. Regel in `slides/ALTPROFIL.md` dokumentieren
 
 Validator (`slides/scripts/validate_deck.py`) lehnt unbekannte Klassen ab, Tests müssen grün bleiben.
