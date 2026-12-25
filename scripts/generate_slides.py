@@ -61,15 +61,13 @@ author: Jan Kirenz
 
 ROH_DECK_TODO = """
 <!--
-ROH-DECK aus dem Buch generiert. Feinjustierung gemäß slides/AGENTS.md, Phase 2:
-- Stage-Opener als erste Folie (`# Hook {.stage ...}` mit background-image)
+ROH-DECK aus dem Buch generiert, noch kein fertiges Deck. Ausbau im Hausstil
+KI-Grundlagen gemäß slides/AGENTS.md:
+- Storyboard schreiben, passende Folien aus dem Katalog in slides-kit übernehmen
+- Tabellen, Listen und Textfolien zu Klickgrafiken umbauen
 - Speaker-Notes pro Folie in indirekter Ansprache (`::: {.notes}`-Block)
-- Key-Badges für Content-Folien (`[Konzept]{.key-badge}` etc.)
-- Anschauung-Folien für Konzepte mit hohem Aha-Bedarf
-- Closing-Beat (`{.stage .closing}`) als letzte Folie
-- `## Weiter im Buch {.book-bridge}` falls book.chapter_slug im Frontmatter
-- `## Literatur` mit `::: {#refs}`-Block am Ende
-Diesen Kommentar nach Feinjustierung entfernen.
+- mit check_deck.py aus slides-kit prüfen
+Diesen Kommentar nach dem Ausbau entfernen.
 -->
 """
 
