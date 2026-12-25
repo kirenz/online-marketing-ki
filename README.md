@@ -131,18 +131,17 @@ Erfasst nur Pfade aus `project.render` in `_quarto.yml`. Slides werden nicht geb
 ### Einzelnes Slide-Deck
 
 ```bash
-quarto render slides/<modul>/<lesson>.qmd
+quarto render slides/<modul>/<lesson>/<lesson>.qmd   # Hausstil
+quarto render slides/<modul>/<lesson>.qmd            # altes Muster
 ```
 
-Reveal.js-Defaults kommen aus `slides/_metadata.yml`.
+Im Hausstil steht die Reveal.js-Konfiguration im Kopf des Decks, beim alten Muster kommt sie aus `slides/_metadata.yml`.
 
 ### Alle Slide-Decks
 
 ```bash
 cd slides
-for f in <modul>-*/*.qmd; do
-  quarto render "$f"
-done
+find <modul>-* -name '*.qmd' -exec quarto render {} \;
 ```
 
 ## Befehls-Cheatsheet
@@ -157,8 +156,8 @@ python3 ~/code/slides-kit/scripts/check_deck.py slides/<modul>/<lesson>/<lesson>
 # Slide prüfen, altes Muster
 cd slides && uv run python scripts/validate_deck.py <deck>.qmd
 
-# Slide rendern
-quarto render slides/<modul>/<lesson>.qmd
+# Slide rendern, Hausstil (altes Muster: slides/<modul>/<lesson>.qmd)
+quarto render slides/<modul>/<lesson>/<lesson>.qmd
 
 # Slide-Bilder, Pfad A (automatisch über die OpenAI Images API)
 cd slides && uv run python scripts/generate_images.py <deck>.qmd
@@ -195,7 +194,7 @@ uv run python scripts/generate_slides.py
 Pro Lesson verweist die Plattform auf bis zu drei Quellen (alle Felder dürfen leer bleiben):
 
 - `quarto_url` — HTML-Kapitel des Buches (`_book/<modul>/<lesson>.html`)
-- `slide_url` — Reveal.js-Deck (`slides/<modul>/<lesson>.html` nach Render)
+- `slide_url` — Reveal.js-Deck (`slides/<modul>/<lesson>/<lesson>.html` nach Render, altes Muster `slides/<modul>/<lesson>.html`)
 - `youtube_video_id` — Videoaufzeichnung des Decks (manuell ergänzt)
 
 ## Mitwirken
