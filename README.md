@@ -50,8 +50,8 @@ quarto render          # Buch in _book/
 uv run python scripts/generate_slides.py
 
 # 6. Ein Slide-Deck im Hausstil ausbauen (slides/AGENTS.md), prüfen, rendern
-python3 ~/code/slides-kit/scripts/check_deck.py slides/<modul>/<lesson>.qmd
-quarto render slides/<modul>/<lesson>.qmd
+python3 ~/code/slides-kit/scripts/check_deck.py slides/<modul>/<lesson>/<lesson>.qmd
+quarto render slides/<modul>/<lesson>/<lesson>.qmd
 ```
 
 ## Repo-Struktur
@@ -113,7 +113,7 @@ Pro Lesson:
 1. **Buch-Kapitel schreiben** im Repo-Root unter dem passenden Modul-Verzeichnis — Wir-Form, mit Callouts, Erstentwurf-Marker bei nicht ausgearbeiteten Kapiteln.
 2. **Generator laufen lassen**: `uv run python scripts/generate_slides.py` — erzeugt `slides/<modul>/<lesson>.qmd` aus dem Buch-Kapitel als Rohentwurf. Vorhandene Decks der Module aus `MODULE_DIRS` werden überschrieben, also vorher committen.
 3. **Slide-Deck ausbauen** im Hausstil KI-Grundlagen gemäß `slides/AGENTS.md`: Storyboard, Klickgrafiken, Speaker-Notes in indirekter Ansprache.
-4. **Prüfen**: `python3 ~/code/slides-kit/scripts/check_deck.py slides/<modul>/<lesson>.qmd`.
+4. **Prüfen**: `python3 ~/code/slides-kit/scripts/check_deck.py slides/<modul>/<lesson>/<lesson>.qmd`.
 
 Keine Slide-Inhalte ohne entsprechendes Buch-Kapitel als Quelle.
 
@@ -152,7 +152,7 @@ done
 quarto render
 
 # Slide prüfen (vor jedem Commit), Hausstil
-python3 ~/code/slides-kit/scripts/check_deck.py slides/<deck>.qmd
+python3 ~/code/slides-kit/scripts/check_deck.py slides/<modul>/<lesson>/<lesson>.qmd
 
 # Slide prüfen, altes Muster
 cd slides && uv run python scripts/validate_deck.py <deck>.qmd

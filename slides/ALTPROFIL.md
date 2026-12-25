@@ -32,8 +32,6 @@ Wenn ein generiertes Slide-Deck zur Feinjustierung vorliegt — oder, in Altfäl
 9. **Bilder generieren** wahlweise über die OpenAI Images API (`generate_images.py`) oder Codex-Export (`export_image_prompts.py`).
 10. **Rendern**: `quarto render <deck>.qmd`.
 
-Output: nur der Inhalt der `.qmd`. Keine zusätzlichen Erklärungen.
-
 ---
 
 ## Verbindliche Disziplin-Regeln (gelten überall)
@@ -438,7 +436,5 @@ Standard ist Buch-First (siehe oben). Eine Lesson durchläuft zwei Phasen — er
 9. **Validieren**: `uv run python scripts/validate_deck.py <modul>/<lesson>.qmd` aus `slides/`. Errors beheben, Warnings inhaltlich prüfen.
 10. **Bilder erzeugen** über Pfad A (OpenAI Images API) oder Pfad B (Codex/GPT-Image-2).
 11. **Rendern**: `quarto render slides/<modul>/<lesson>.qmd` aus dem Repo-Root. Sichtkontrolle im Browser.
-
-Output an den Nutzer: nur die fertige `slides/<modul>/<lesson>.qmd`. Keine Meta-Erklärungen.
 
 **Legacy: Agenda direkt zu Folien.** In Altfällen ohne Buch-Quelle (z. B. Einzel-Decks außerhalb der Lernplattform) gilt der alte Pfad: [`agenda-template.md`](agenda-template.md) als Eingabe-Vertrag, dann direkt `video-<slug>.qmd` schreiben. Im Mono-Repo-Kontext der Lernplattform ist dieser Pfad der Ausnahmefall, nicht die Regel.
